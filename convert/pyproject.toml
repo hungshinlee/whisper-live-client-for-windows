@@ -1,0 +1,11 @@
+[project]
+name = "whisper-ct2-convert"
+version = "0.1.0"
+description = "Convert Whisper models to CTranslate2 format for faster-whisper"
+requires-python = ">=3.10"
+dependencies = [
+    "ctranslate2",
+    "transformers",
+    "torch",
+    "huggingface_hub",
+]

@@ -1,0 +1,14 @@
+[project]
+name = "whisper-subtitle-windows"
+version = "0.1.0"
+description = "Floating subtitle window with faster-whisper for Windows"
+requires-python = ">=3.10"
+dependencies = [
+    "faster-whisper",
+    "pyaudio",
+    "numpy",
+    "opencc-python-reimplemented",
+    "pysilero-vad",
+    "pywin32",
+    "screeninfo",
+]

@@ -1,0 +1,14 @@
+[project]
+name = "whisper-live-client-for-windows"
+version = "0.1.0"
+description = "Real-time speech transcription for Windows using NVIDIA CUDA"
+requires-python = ">=3.10"
+dependencies = [
+    "faster-whisper",
+    "pyaudio",
+    "numpy",
+    "pysilero-vad",
+    "opencc-python-reimplemented",
+    "pywin32",
+    "screeninfo",
+]

@@ -1,0 +1,38 @@
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# Output files
+*.wav
+*.mp3
+*.srt
+
+# Whisper model cache (HuggingFace)
+.cache/
+
+# CTranslate2 model weights (too large for git)
+models/*/model.bin
