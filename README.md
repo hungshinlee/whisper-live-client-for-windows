@@ -59,6 +59,7 @@ faster-whisper 需要 cuBLAS 和 cuDNN，兩者都包含在 CUDA Toolkit 內。
 
 1. 前往 [NVIDIA CUDA Toolkit](https://developer.nvidia.com/cuda-downloads) 下載 **CUDA 12.x** 並安裝
 2. 前往 [NVIDIA cuDNN](https://developer.nvidia.com/cudnn-downloads) 下載 **cuDNN 9.x for CUDA 12.x** 並安裝
+   > cuDNN 需要免費的 **NVIDIA 開發者帳號**才能下載，請先在頁面上登入或註冊。
 
 安裝完成後重新開啟 Terminal，確認驅動與 CUDA 正常：
 
@@ -68,6 +69,14 @@ nvcc --version
 ```
 
 `nvidia-smi` 輸出右上角應顯示 `CUDA Version: 12.x`。
+
+確認 cuDNN 可被 Python 找到（安裝相依套件後執行，詳見步驟 6）：
+
+```powershell
+uv run python -c "from ctranslate2 import get_cuda_device_count; print('CUDA devices:', get_cuda_device_count())"
+```
+
+若回傳 `CUDA devices: 1`（或以上），表示 CUDA 與 cuDNN 均正常。若回傳 `0` 或報錯，請見[疑難排解 - CUDA 找不到](#cuda-找不到--無法使用-gpu)。
 
 ### 2. 安裝 Python
 

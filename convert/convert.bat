@@ -24,6 +24,7 @@ cd /d "%~dp0"
 
 REM 安裝依賴
 echo Setting up environment...
+uv venv --quiet
 uv pip install ctranslate2 transformers torch --quiet
 
 REM 執行轉換
