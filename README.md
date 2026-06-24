@@ -42,7 +42,7 @@
 - Windows 11
 - NVIDIA GPU（本機配置：RTX 5050 8GB VRAM）
 - NVIDIA 顯示驅動程式 ≥ 525.x（支援 CUDA 12.x）
-- CUDA Toolkit 12.x + cuDNN 9（見[安裝步驟](#1-安裝-cuda-toolkit--cudnn)）
+- CUDA Toolkit **12.x**（12.9 推薦）+ cuDNN 9（見[安裝步驟](#1-安裝-cuda-toolkit--cudnn)；官方下載頁已更新至 13.x，請從[封存頁](https://developer.nvidia.com/cuda-toolkit-archive)下載 12.x）
 - Python 3.10+
 - [uv](https://github.com/astral-sh/uv) 套件管理工具
 
@@ -57,7 +57,8 @@
 
 faster-whisper 需要 cuBLAS 和 cuDNN，兩者都包含在 CUDA Toolkit 內。
 
-1. 前往 [NVIDIA CUDA Toolkit](https://developer.nvidia.com/cuda-downloads) 下載 **CUDA 12.x** 並安裝
+1. 前往 [CUDA Toolkit 封存頁](https://developer.nvidia.com/cuda-toolkit-archive) 下載 **CUDA 12.9**（或其他 12.x）並安裝
+   > NVIDIA 官方下載頁目前提供的是 CUDA 13.x，但 faster-whisper 底層的 CTranslate2 尚未支援 CUDA 13，請務必使用 **12.x**。
 2. 前往 [NVIDIA cuDNN](https://developer.nvidia.com/cudnn-downloads) 下載 **cuDNN 9.x for CUDA 12.x** 並安裝
    > cuDNN 需要免費的 **NVIDIA 開發者帳號**才能下載，請先在頁面上登入或註冊。
 
