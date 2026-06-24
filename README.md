@@ -111,10 +111,15 @@ uv --version
 
 ### 5. 下載專案
 
+選一個你想放專案的目錄（例如 `Documents`）：
+
 ```powershell
+cd "$env:USERPROFILE\Documents"
 git clone https://github.com/hungshinlee/whisper-live-client-for-windows.git
 cd whisper-live-client-for-windows
 ```
+
+clone 完會在當前目錄下建立 `whisper-live-client-for-windows` 資料夾。**後續所有指令都要在這個資料夾內執行。**
 
 ### 6. 安裝相依套件
 
