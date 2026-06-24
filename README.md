@@ -2,7 +2,7 @@
 
 專為 Windows + NVIDIA GPU 設計的即時語音轉文字工具。使用 [faster-whisper](https://github.com/SYSTRAN/faster-whisper)（CTranslate2 後端）讓 Whisper 模型在本地 CUDA GPU 上執行，搭配 Silero VAD 偵測語音段落，完全離線、延遲極低。支援轉錄與翻譯成英文，辨識結果自動轉換為臺灣繁體中文，並提供可浮在全螢幕上方的即時字幕視窗。
 
-![Windows](https://img.shields.io/badge/Windows-11-0078D4?logo=windows&logoColor=white)
+![Windows](https://img.shields.io/badge/Windows-10%20%2F%2011-0078D4?logo=windows&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
 ![CUDA](https://img.shields.io/badge/NVIDIA-CUDA-76B900?logo=nvidia&logoColor=white)
 ![License](https://img.shields.io/badge/license-MIT-22c55e)
@@ -39,7 +39,7 @@
 
 ## 系統需求
 
-- Windows 11
+- Windows 10 / 11
 - NVIDIA GPU（本機配置：RTX 5050 8GB VRAM）
 - NVIDIA 顯示驅動程式 ≥ 525.x（支援 CUDA 12.x）
 - CUDA Toolkit **12.x**（12.9 推薦）+ cuDNN 9（見[安裝步驟](#1-安裝-cuda-toolkit--cudnn)；官方下載頁已更新至 13.x，請從[封存頁](https://developer.nvidia.com/cuda-toolkit-archive)下載 12.x）
@@ -50,8 +50,14 @@
 
 ## 快速開始
 
-> 所有指令請在 **Windows Terminal**（Win + X → 終端機）的 PowerShell 分頁中執行。
+> 所有指令請在 **Windows Terminal** 的 PowerShell 分頁中執行。  
 > 避免使用舊版「命令提示字元」（cmd），否則彩色輸出無法正常顯示。
+>
+> **Windows 10 用戶**：Windows Terminal 不是內建的，請先到 Microsoft Store 搜尋「Windows Terminal」安裝，或執行：
+> ```powershell
+> winget install Microsoft.WindowsTerminal
+> ```
+> 若 `winget` 指令不存在，請先到 Microsoft Store 搜尋「應用程式安裝程式」（App Installer）並更新，即可取得 `winget`。
 
 ### 1. 安裝 CUDA Toolkit + cuDNN
 
