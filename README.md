@@ -66,7 +66,6 @@ faster-whisper 需要 cuBLAS 和 cuDNN，兩者都包含在 CUDA Toolkit 內。
 1. 前往 [CUDA Toolkit 封存頁](https://developer.nvidia.com/cuda-toolkit-archive) 下載 **CUDA 12.9**（或其他 12.x）並安裝
    > NVIDIA 官方下載頁目前提供的是 CUDA 13.x，但 faster-whisper 底層的 CTranslate2 尚未支援 CUDA 13，請務必使用 **12.x**。
 2. 前往 [NVIDIA cuDNN](https://developer.nvidia.com/cudnn-downloads) 下載 **cuDNN 9.x for CUDA 12.x** 並安裝
-   > cuDNN 需要免費的 **NVIDIA 開發者帳號**才能下載，請先在頁面上登入或註冊。
 
 安裝完成後重新開啟 Terminal，確認驅動與 CUDA 正常：
 
