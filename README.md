@@ -69,14 +69,6 @@ nvcc --version
 
 應顯示 `release 12.x`。（`nvidia-smi` 右上角顯示的是驅動支援的最高版本，不代表已安裝的 Toolkit 版本，可忽略。）
 
-確認 cuDNN 可被 Python 找到（安裝相依套件後執行，詳見步驟 6）：
-
-```powershell
-uv run python -c "from ctranslate2 import get_cuda_device_count; print('CUDA devices:', get_cuda_device_count())"
-```
-
-若回傳 `CUDA devices: 1`（或以上），表示 CUDA 與 cuDNN 均正常。若回傳 `0` 或報錯，請見[疑難排解 - CUDA 找不到](#cuda-找不到--無法使用-gpu)。
-
 ### 2. 安裝 Python
 
 ```powershell
@@ -109,6 +101,11 @@ powershell -c "irm https://astral.sh/uv/install.ps1 | iex"
 uv --version
 ```
 
+> 若仍顯示「找不到指令」，手動加入 PATH 後再試：
+> ```powershell
+> $env:PATH += ";$env:USERPROFILE\.local\bin"
+> ```
+
 ### 5. 下載專案
 
 選一個你想放專案的目錄（例如 `Documents`）：
@@ -123,12 +120,33 @@ clone 完會在當前目錄下建立 `whisper-live-client-for-windows` 資料夾
 
 ### 6. 安裝相依套件
 
+`pysilero-vad` 需要 C/C++ 編譯工具才能建置，請先執行（約需幾分鐘）：
+
 ```powershell
+winget install Microsoft.VisualStudio.2022.BuildTools --override "--wait --quiet --add ProductLang En-us --add Microsoft.VisualStudio.Workload.VCTools --includeRecommended"
+```
+
+安裝完後重新開啟 Terminal，回到專案目錄，再安裝相依套件：
+
+```powershell
+cd "$env:USERPROFILE\Documents\whisper-live-client-for-windows"
 uv venv
 uv pip install faster-whisper pyaudio numpy pysilero-vad opencc-python-reimplemented pywin32 screeninfo
 ```
 
-> **PyAudio 安裝失敗？** 請見[疑難排解](#pyaudio-安裝失敗)。
+> **PyAudio 安裝失敗？** 先安裝 Visual C++ 執行環境再重試：
+> ```powershell
+> winget install Microsoft.VCRedist.2015+.x64
+> uv pip install pyaudio
+> ```
+
+安裝完成後，確認 CUDA 與 cuDNN 正常：
+
+```powershell
+uv run python -c "from ctranslate2 import get_cuda_device_count; print('CUDA devices:', get_cuda_device_count())"
+```
+
+回傳 `CUDA devices: 1`（或以上）即表示一切正常。若回傳 `0` 或報錯，請見[疑難排解 - CUDA 找不到](#cuda-找不到--無法使用-gpu)。
 
 ### 7. 開始使用
 
