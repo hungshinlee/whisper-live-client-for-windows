@@ -353,6 +353,16 @@ nvidia-smi dmon -s u
 
 或開啟工作管理員 → 效能 → GPU，應可看到使用率上升。
 
+### pysilero-vad 安裝失敗（找不到 nmake / C++ 編譯器）
+
+`pysilero-vad` 需要從原始碼編譯，安裝失敗通常是缺少 C/C++ 編譯工具。請安裝 Visual Studio Build Tools：
+
+```powershell
+winget install Microsoft.VisualStudio.2022.BuildTools --override "--wait --quiet --add ProductLang En-us --add Microsoft.VisualStudio.Workload.VCTools --includeRecommended"
+```
+
+安裝完後重新開啟 Terminal，再重新執行步驟 6 的 `uv pip install`。
+
 ### PyAudio 安裝失敗
 
 現代版本的 PyAudio（0.2.14+）已內建 Windows 預編譯的 wheel，通常直接安裝即可：
